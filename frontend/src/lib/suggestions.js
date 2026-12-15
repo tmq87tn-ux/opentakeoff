@@ -26,7 +26,7 @@
 import { lockedSaveStatus } from "./bidLock.js";
 import { proposalFlags, proposalMeasure } from "./proposalReview.js";
 import { REVIEW } from "./vocabulary.js";
-import { tx, appLocale } from "../i18n/index.js";
+import { tx, appLanguage, appLocale } from "../i18n/index.js";
 import { fitLabel, fitQuantity } from "./carryFit.js";
 
 /** An agent's unreviewed proposal — a shape or a build-up row. Same test the
@@ -494,7 +494,7 @@ export function sendStatus({ committing = false, reconcileOpen = false, owed = 0
   const reviewed = Math.max(0, reviewedKept) + Math.max(0, reviewedDismissed);
   const total = pending + reviewed;
   const nf = (n) => n.toLocaleString(appLocale());
-  const toReview = pending ? tx("{{count}} AI suggestion{{s}} to review", { count: nf(pending), s: pending === 1 ? "" : "s" }) : "";
+  const toReview = pending ? tx("{{count}} AI suggestion{{s}} to review", { count: nf(pending), s: pending === 1 || appLanguage() === "vi" ? "" : "s" }) : "";
   const partial = pending && reviewed ? tx("{{done}} of {{total}} reviewed", { done: nf(reviewed), total: nf(total) }) : "";
   const allDone = !pending && reviewed ? tx("All {{total}} reviewed", { total: nf(total) }) : "";
   const progress = partial || toReview || allDone;

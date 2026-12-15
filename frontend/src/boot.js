@@ -5,4 +5,4 @@ import { adoptAccountLanguage, detectLanguage, loadLanguage } from "./i18n/load.
 // The Kentucky AI account carries the language chosen in the app or on the platform: adopt it when it answers.
 window.addEventListener("otp:account", (e) => { adoptAccountLanguage(e.detail?.profile?.language); });
 
-loadLanguage(detectLanguage()).catch(() => {}).finally(() => import("./main.jsx"));
+loadLanguage(detectLanguage()).catch(() => {}).finally(() => import("./main.jsx").then(() => import("./i18n/late.js")).then((m) => m.startLateTranslation()));
